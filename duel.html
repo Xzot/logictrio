@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Duel · Logic Trio</title><meta name="description" content="A friend sent you a Logic Trio board and a time to beat.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="icon.png"></head>
+<body>
+<header class="mast"><div class="date">A Duel</div><h1>Logic<br>Trio</h1></header>
+<main>
+<p id="lead">A friend solved a puzzle and sent you the same board. Open it in Logic Trio and see if you can beat their time.</p>
+<p><a class="button" id="open" href="logictrio://home">Open in Logic Trio</a></p>
+<p>No Logic Trio yet? <a href="https://apps.apple.com/app/id6816624504">Get it on the App Store</a>, then come back and tap the button above.</p>
+<p class="small">The board and the time travel in this link and nowhere else: there's no account, and the page sends nothing anywhere.</p>
+</main>
+<script>
+// The link's part after # holds game-level-seed-generator-seconds. It never reaches the server.
+(function () {
+  var f = (location.hash || "").slice(1).split("-");
+  if (f.length !== 5 || !/^[a-z]+$/.test(f[0]) || !/^\d$/.test(f[1]) || !/^[0-9a-f]+$/.test(f[2]) || !/^\d+$/.test(f[3]) || !/^\d+$/.test(f[4])) return;
+  var names = {crowns: "Crowns", binary: "Binary", path: "Path", loop: "Loop", sudoku: "Sudoku"};
+  var s = parseInt(f[4], 10), time = Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+  var game = names[f[0]] || "a puzzle";
+  document.getElementById("lead").textContent = "A friend solved this " + game + " board in " + time + ". Open it in Logic Trio and try to beat that.";
+  document.getElementById("open").href = "logictrio://duel/" + f.join("/");
+})();
+</script>
+<footer>© 2026 Vladyslav Shchuka</footer></body></html>

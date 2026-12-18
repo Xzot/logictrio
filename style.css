@@ -28,3 +28,6 @@ h3 { font: 800 15px/1.2 var(--wide); letter-spacing: .1em; text-transform: upper
 .muted { color: var(--soft); }
 ol.rules { padding-left: 1.2em; } ol.rules li { margin: 4px 0; }
 footer { border-top: 3px solid var(--rule); max-width: 760px; margin: 0 auto; padding: 16px 20px 40px; font: 700 13px/1.4 var(--wide); }
+/* Duel page (1.5) */
+a.button{display:inline-block;background:#111;color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:14px 22px;text-decoration:none;border:3px solid #111}
+p.small{font-size:.85em;color:#595959}
